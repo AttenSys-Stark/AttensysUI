@@ -89,12 +89,11 @@ const SocialShareButtons: React.FC<SocialShareButtonsProps> = ({
         url={url}
         subject={title}
         body={description}
-        onClick={() =>
-          handleShare(
-            "email",
-            `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(`${description}\n\n${url}`)}`,
-          )
-        }
+        beforeOnClick={() => {
+          // EmailShareButton opens the mail client itself, so only record the share.
+          trackShareEvent("email", shareData.courseId);
+          onShare?.("email");
+        }}
         className={shareButtonClass}
       >
         <div className="flex flex-col items-center gap-2">
